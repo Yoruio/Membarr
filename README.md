@@ -120,6 +120,12 @@ Membarr uses a slightly different database table than Invitarr. Membarr will aut
 # Migration to Invitarr
 As mentioned in [Migration from Invitarr](#Migration-From-Invitarr), Membarr has a slightly different db table than Invitarr. To Switch back to Invitarr, you will have to manually change the table format back. Open app.db in a sqlite cli tool or browser like DB Browser, then remove the "jellyfin_username" column, and make the "email" column non-nullable.
 
+## Optional Jellyfin signup review
+
+Set `JELLYFIN_SIGNUP_REVIEW_ROLE_ID` to a Discord role ID and restart the bot. After automatic Jellyfin signup, the server owner receives a private Approve or Deny prompt. Approval grants that role. Denial leaves the Jellyfin account active. Members receive a DM when the review is sent and when it is decided.
+
+Give the bot **Manage Roles** and place its role above the configured role. Keep the role separate from the signup role and enable DMs for the server owner. Pending reviews are saved in `app/config/signup-reviews.db`.
+
 # Contributing
 We appreciate any and all contributions made to the project, whether that be new features, bugfixes, or even fixed typos! If you would like to contribute to the project, simply fork the development branch, make your changes, and open a pull request. *Pull requests that are not based on the development branch will be rejected.*
 
