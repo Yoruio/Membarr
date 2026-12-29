@@ -10,6 +10,7 @@ import sys
 from app.bot.helper.confighelper import MEMBARR_VERSION, switch, Discord_bot_token, plex_roles, jellyfin_roles
 import app.bot.helper.confighelper as confighelper
 import app.bot.helper.jellyfinhelper as jelly
+from app.bot.helper import signup_review
 from app.bot.helper.message import *
 from requests import ConnectTimeout
 from plexapi.myplex import MyPlexAccount
@@ -45,6 +46,7 @@ class Bot(commands.Bot):
     async def setup_hook(self):
         print("Loading media server connectors")
         await self.load_extension(f'app.bot.cogs.app')
+        signup_review.start(self)
 
 
 bot = Bot()

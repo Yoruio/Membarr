@@ -8,6 +8,7 @@ import asyncio
 from plexapi.myplex import MyPlexAccount
 from plexapi.server import PlexServer
 import app.bot.helper.db as db
+from app.bot.helper import signup_review
 import app.bot.helper.plexhelper as plexhelper
 import app.bot.helper.jellyfinhelper as jelly
 import texttable
@@ -319,6 +320,7 @@ class app(commands.Cog):
                             password = jelly.generate_password(16)
                             if jelly.add_user(JELLYFIN_SERVER_URL, JELLYFIN_API_KEY, username, password, jellyfin_libs):
                                 db.save_user_jellyfin(str(after.id), username)
+                                signup_review.record_signup(after, username)
                                 await asyncio.sleep(5)
                                 await embedcustom(after, "You have been added to Jellyfin!", {'Username': username, 'Password': f"||{password}||"})
                                 await embedinfo(after, f"Go to {JELLYFIN_EXTERNAL_URL} to log in!")
